@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Kos Mahasiswa – Sistem Pemesanan Kos</title>
+<meta name="claude:search" content="Aplikasi web pemesanan kos untuk mahasiswa dan pemilik kos. Mahasiswa mendaftar, login, mencari dan memesan kamar, membayar DP atau pelunasan, serta melihat status dan riwayat. Pemilik mengelola kamar dan penghuni, melihat riwayat pembayaran dan laporan. Mirip sistem informasi kos atau booking kost.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef1f8;--card:#fff;--tx:#14213d;--mu:#5b6685;--pr:#2347d9;--prt:#fff;--bd:#dbe1f0;--soft:#e4e9fb;--ac:#ffc933;--am:#9a5b00;--amb:#fff1cc;--ok:#0e6b3f;--okb:#dcf3e6;--er:#b3261e;--erb:#fde3e0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#161e36;--tx:#e8ecfa;--mu:#9aa5c8;--pr:#7e97ff;--prt:#0b1230;--bd:#27315a;--soft:#222c52;--ac:#ffd45c;--am:#f0b34a;--amb:#3a2c10;--ok:#6fd39f;--okb:#12301f;--er:#ff9a8f;--erb:#3b1814;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#161e36;--tx:#e8ecfa;--mu:#9aa5c8;--pr:#7e97ff;--prt:#0b1230;--bd:#27315a;--soft:#222c52;--ac:#ffd45c;--am:#f0b34a;--amb:#3a2c10;--ok:#6fd39f;--okb:#12301f;--er:#ff9a8f;--erb:#3b1814;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0 0 .5rem;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:1.8rem}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:.7rem 1rem;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.hw{max-width:1040px;margin:auto;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.brand{font:700 1.3rem 'Bricolage Grotesque',sans-serif;margin-right:auto;display:flex;align-items:center;gap:.55rem}
+.brand::before{content:"K";display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:9px 9px 9px 3px;background:var(--ac);color:#3a2a00;font-size:1.1rem}
+nav{display:flex;flex-wrap:wrap;gap:.3rem}
+nav button{background:transparent;color:var(--tx);border:0;border-radius:99px;padding:.45rem .9rem;font:500 .92rem Figtree,sans-serif;cursor:pointer;transition:background .15s}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--pr);color:var(--prt);font-weight:600}
+.who{font-size:.9rem;color:var(--mu)}
+main{max-width:1040px;margin:auto;padding:1.4rem 1rem 3rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end;margin-bottom:1rem}
+label{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;font-weight:500;flex:1;min-width:150px}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:.6rem .75rem;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.btn{background:var(--pr);color:var(--prt);border:0;border-radius:10px;padding:.6rem 1.1rem;font:600 .95rem Figtree,sans-serif;cursor:pointer;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:translateY(1px)}
+.btn.g{background:transparent;color:var(--pr);border:1.5px solid var(--pr)}
+.btn.d{background:transparent;color:var(--er);border:1.5px solid var(--er)}
+.btn.s{padding:.35rem .75rem;font-size:.85rem}
+.hero{position:relative;overflow:hidden;background:var(--pr);color:var(--prt);border-radius:22px;padding:1.8rem 9rem 1.8rem 1.8rem;margin-bottom:1.3rem}
+.hero h1{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:.4rem}
+.hero p{margin:0 0 .9rem;opacity:.92;max-width:30rem}
+.hero::after{content:"";position:absolute;right:-28px;top:-34px;width:170px;height:170px;border-radius:44px;transform:rotate(12deg);background:radial-gradient(circle at 50% 24%,var(--pr) 0 12px,transparent 13px),var(--ac)}
+.pill{display:inline-block;background:color-mix(in srgb,var(--prt) 16%,transparent);border-radius:99px;padding:.2rem .85rem;font-size:.85rem;font-weight:600;margin:.15rem .4rem 0 0}
+@media (max-width:560px){.hero{padding:1.4rem 5.5rem 1.4rem 1.3rem}.hero::after{width:100px;height:100px;right:-26px;top:-26px;border-radius:28px}}
+.plate{position:relative;flex:none;display:inline-flex;align-items:flex-end;justify-content:center;min-width:4rem;height:4.2rem;padding:0 .7rem .4rem;border-radius:12px;background:var(--tc,var(--pr));color:#fff;font:700 1.5rem 'Bricolage Grotesque',sans-serif}
+.plate::before{content:"";position:absolute;top:.45rem;left:50%;width:.65rem;height:.65rem;margin-left:-.33rem;border-radius:50%;background:var(--card);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.room{display:flex;flex-direction:column;gap:.7rem;box-shadow:0 6px 18px -12px rgba(20,33,61,.35)}
+.room[data-t=Standar]{--tc:#2f7fe0}.room[data-t=Plus]{--tc:#7a4de8}.room[data-t=AC]{--tc:#0a8f7a}
+.room .top{display:flex;gap:.9rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem}.chip{font-size:.78rem;background:var(--bg);border-radius:7px;padding:.1rem .5rem;color:var(--mu)}
+.price{font:700 1.2rem 'Bricolage Grotesque',sans-serif}.mu{color:var(--mu);font-size:.9rem;font-family:Figtree,sans-serif;font-weight:400}
+.b{display:inline-block;border-radius:99px;padding:.12rem .65rem;font-size:.8rem;font-weight:600;background:var(--soft);color:var(--pr)}
+.b.ok{background:var(--okb);color:var(--ok)}.b.wn{background:var(--amb);color:var(--am)}.b.er{background:var(--erb);color:var(--er)}
+.msg{padding:.75rem 1rem;border-radius:12px;margin-bottom:1rem;font-weight:500;border-left:5px solid currentColor}.msg.ok{background:var(--okb);color:var(--ok)}.msg.err{background:var(--erb);color:var(--er)}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--bd);font-size:.92rem}th{font-weight:600;color:var(--mu);background:var(--soft)}tr:last-child td{border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;margin-bottom:1.4rem}
+.stat b{display:block;font:700 1.7rem 'Bricolage Grotesque',sans-serif}
+.stats .card:first-child{background:var(--pr);color:var(--prt);border-color:var(--pr)}.stats .card:first-child .mu{color:inherit;opacity:.85}
+.narrow{max-width:440px;margin:1.5rem auto;padding:1.6rem;box-shadow:0 18px 40px -26px rgba(20,33,61,.5)}.form{display:flex;flex-direction:column;gap:.8rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;border:1.5px solid var(--bd);border-radius:12px;padding:.8rem;flex-direction:row;cursor:pointer}.opt:has(input:checked){border-color:var(--pr);background:var(--soft)}.opt input{width:auto;margin-top:.3rem}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap}.empty{text-align:center;padding:2.2rem 1rem;color:var(--mu);background:var(--card);border:1px dashed var(--bd);border-radius:16px}
+.hint{font-size:.85rem;color:var(--mu);margin-top:.8rem}a{color:var(--pr);font-weight:600}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script></head><body>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const fd=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const addM=(d,m)=>{const x=new Date(d);x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)};
+const sb=supabase.createClient('https://rljkqqwqjqkjslwvuqig.supabase.co','sb_publishable_h4WDbd7aB5Gv78QFzlP98w_gTM_tJWu');
+const blank=()=>({users:[],rooms:[],bookings:[],payments:[],occIds:new Set()});
+let D=blank();
+async function refresh(){const R=await Promise.all([sb.from('rooms').select('*').order('name'),sb.from('bookings').select('*').order('created_at'),sb.from('payments').select('*').order('date'),sb.from('profiles').select('*'),sb.rpc('occupied_room_ids')]);
+const e=R.find(x=>x.error);if(e)throw e.error;
+D.rooms=R[0].data;D.bookings=R[1].data.map(x=>({id:x.id,userId:x.user_id,roomId:x.room_id,start:x.start_date,dur:x.dur,state:x.state,created:x.created_at}));
+D.payments=R[2].data.map(x=>({id:x.id,bookingId:x.booking_id,userId:x.user_id,type:x.type,amount:x.amount,method:x.method,date:x.date}));D.users=R[3].data;D.occIds=new Set(R[4].data||[])}
+async function enter(id){await refresh();S.user=D.users.find(u=>u.id===id)||null;if(!S.user)await sb.auth.signOut()}
+async function boot(){try{const{data:{session}}=await sb.auth.getSession();if(session){await enter(session.user.id);if(S.user)S.view=S.user.role==='owner'?'dash':'rooms'}}catch(err){say('err','Gagal terhubung ke database: '+(err.message||err))}S.boot=false;render()}
+async function guard(f){try{await f()}catch(err){say('err','Terjadi kesalahan: '+(err.message||err));render()}}
+const S={boot:true,user:null,view:'login',sel:null,pay:null,edit:null,msg:null,q:'',type:'',max:''};
+const room=id=>D.rooms.find(r=>r.id===id);const user=id=>D.users.find(u=>u.id===id);
+const total=b=>room(b.roomId).price*b.dur;
+const paid=b=>D.payments.filter(p=>p.bookingId===b.id).reduce((a,p)=>a+p.amount,0);
+const bst=b=>b.state==='dibatalkan'?['Dibatalkan','er']:b.state==='selesai'?['Selesai','']:paid(b)>=total(b)?['Lunas','ok']:paid(b)>0?['DP dibayar','wn']:['Menunggu pembayaran','wn'];
+const occ=r=>D.bookings.find(b=>b.roomId===r.id&&b.state==='aktif')||(D.occIds.has(r.id)?{other:1}:null);
+const rstat=r=>r.maint?'<span class="b wn">Sedang diperbaiki</span>':occ(r)?'<span class="b er">Terisi</span>':'<span class="b ok">Tersedia</span>';
+const badge=([t,c])=>`<span class="b ${c}">${t}</span>`;
+function go(v){S.view=v;S.msg=null;S.sel=null;S.pay=null;S.edit=null;render();scrollTo(0,0)}
+function say(t,x){S.msg={t,x}}
+const field=(l,n,t='text',v='',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(v)}" ${x}></label>`;
+
+/* Validasi data (dipakai Registrasi dan Login) */
+function validate(f,reg){const e=[];
+if(!/^\S+@\S+\.\S+$/.test(f.email||''))e.push('Format email tidak valid.');
+if(!f.pw||f.pw.length<6)e.push('Kata sandi minimal 6 karakter.');
+if(reg){if(!f.name||f.name.trim().length<3)e.push('Nama lengkap minimal 3 huruf.');
+if(!/^\d{8,15}$/.test(f.nim||''))e.push('NIM harus 8–15 digit angka.');
+if(!/^08\d{8,12}$/.test(f.phone||''))e.push('Nomor HP harus diawali 08 dan 10–14 digit.');
+}
+return e}
+
+const forms={
+async login(f){const e=validate(f,false);if(e.length)return say('err',e.join(' '));
+const{data,error}=await sb.auth.signInWithPassword({email:f.email.trim().toLowerCase(),password:f.pw});
+if(error)return say('err','Email atau kata sandi salah.');
+await enter(data.user.id);if(!S.user)return say('err','Profil akun tidak ditemukan.');
+const after=S.after;S.after=null;go(S.user.role==='owner'?'dash':(after||'rooms'));say('ok','Selamat datang, '+S.user.name+'.')},
+async register(f){const e=validate(f,true);if(e.length)return say('err',e.join(' '));
+const{error}=await sb.auth.signUp({email:f.email.trim().toLowerCase(),password:f.pw,options:{data:{name:f.name.trim(),nim:f.nim,phone:f.phone}}});
+if(error)return say('err',/regist|exist/i.test(error.message)?'Email sudah terdaftar.':'Registrasi gagal: '+error.message);
+await sb.auth.signOut();go('login');say('ok','Registrasi berhasil. Silakan login.')},
+async book(f){if(!S.user){S.after='rooms';go('login');say('err','Login dulu untuk memesan kamar.');return}
+const r=room(S.sel);if(r.maint)return say('err','Kamar sedang diperbaiki dan belum bisa dipesan.');if(occ(r))return say('err','Kamar sudah terisi.');
+if(!f.start)return say('err','Pilih tanggal mulai sewa.');
+const{error}=await sb.from('bookings').insert({user_id:S.user.id,room_id:r.id,start_date:f.start,dur:+f.dur});
+if(error){await refresh();return say('err',error.code==='23505'?'Kamar sudah terisi.':'Gagal memesan: '+error.message)}
+await refresh();go('mybookings');say('ok','Kamar '+r.name+' berhasil dipesan. Lanjutkan dengan pembayaran.')},
+async pay(f){const b=D.bookings.find(b=>b.id===S.pay);const left=total(b)-paid(b);
+const amt=f.type==='DP'?Math.ceil(total(b)*.3):left;
+if(f.type==='DP'&&paid(b)>0)return say('err','DP sudah dibayar.');
+const{error}=await sb.from('payments').insert({booking_id:b.id,user_id:b.userId,type:f.type==='DP'?'DP':'Pelunasan',amount:amt,method:f.method});
+if(error)return say('err','Gagal mencatat pembayaran: '+error.message);
+await refresh();go('mybookings');say('ok','Pembayaran '+(f.type==='DP'?'DP':'pelunasan')+' '+rp(amt)+' tercatat.')},
+async room(f){const o={name:f.name.trim(),type:f.type.trim(),price:+f.price,size:f.size.trim(),fac:f.fac.trim(),maint:f.maint==='1'};
+if(!o.name||!o.type||!(o.price>0))return say('err','Nama, tipe, dan harga kamar wajib diisi.');
+const ex=S.edit==='new'?null:room(S.edit);if(o.maint&&ex&&occ(ex))return say('err','Kamar masih punya pemesanan aktif, belum bisa ditandai sedang diperbaiki.');
+const{error}=S.edit==='new'?await sb.from('rooms').insert(o):await sb.from('rooms').update(o).eq('id',S.edit);
+if(error)return say('err',error.code==='23505'?'Nama kamar sudah dipakai.':'Gagal menyimpan: '+error.message);
+await refresh();go('krooms');say('ok','Data kamar disimpan.')}
+};
+
+async function act(a,id){
+if(a==='go'){if(S.user)await refresh();return go(id)}
+if(a==='logout'){await sb.auth.signOut();S.user=null;D=blank();return go('login')}
+if(a==='info'){S.sel=id;S.msg=null;return render()}
+if(a==='close'){S.sel=null;return render()}
+if(a==='paynow'){S.pay=id;S.view='pay';S.msg=null;return render()}
+if(a==='cancel'){const{error}=await sb.from('bookings').update({state:'dibatalkan'}).eq('id',id);if(error)throw error;await refresh();say('ok','Pemesanan dibatalkan.');return render()}
+if(a==='end'){if(S.confirm!==id){S.confirm=id;say('err','Klik sekali lagi untuk mengakhiri sewa.');return render()}const{error}=await sb.from('bookings').update({state:'selesai'}).eq('id',id);if(error)throw error;S.confirm=null;await refresh();say('ok','Sewa diakhiri.');return render()}
+if(a==='edit'){S.edit=id;S.msg=null;return render()}
+if(a==='del'){if(occ(room(id)))return(say('err','Kamar masih punya pemesanan aktif.'),render());
+if(S.confirm!==id){S.confirm=id;say('err','Klik hapus sekali lagi untuk menghapus kamar.');return render()}
+const{error}=await sb.from('rooms').delete().eq('id',id);S.confirm=null;
+if(error){say('err',error.code==='23503'?'Kamar punya riwayat pemesanan dan tidak bisa dihapus. Tandai "Sedang diperbaiki" saja.':'Gagal menghapus: '+error.message);return render()}
+await refresh();say('ok','Kamar dihapus.');return render()}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t)guard(()=>act(t.dataset.act,t.dataset.id))});
+document.addEventListener('submit',e=>{const n=e.target.dataset.form;if(!n)return;e.preventDefault();S.msg=null;const fv=Object.fromEntries(new FormData(e.target));guard(async()=>{await forms[n](fv);render()})});
+document.addEventListener('input',e=>{const k=e.target.dataset.f;if(k){S[k]=e.target.value;$('#grid').innerHTML=gridHTML()}
+if(e.target.name==='dur'||e.target.name==='start'){const r=room(S.sel),d=+document.querySelector('[name=dur]').value;$('#sum').textContent=rp(r.price*d)+' total, DP '+rp(Math.ceil(r.price*d*.3))}});
+
+function gridHTML(){const q=S.q.toLowerCase();
+const l=D.rooms.filter(r=>(!q||(r.name+r.fac+r.type).toLowerCase().includes(q))&&(!S.type||r.type===S.type)&&(!S.max||r.price<=+S.max));
+return l.length?l.map(r=>{const o=occ(r);return`<div class="card room" data-t="${esc(r.type)}"><div class="top"><span class="plate">${esc(r.name)}</span><div><b>Kamar ${esc(r.type)}</b><div class="price">${rp(r.price)}<span class="mu"> / bulan</span></div></div></div>
+<div class="chips">${String(r.fac||'').split(',').filter(Boolean).slice(0,3).map(x=>`<span class="chip">${esc(x.trim())}</span>`).join('')}</div><div>${rstat(r)}</div><button class="btn g s" data-act="info" data-id="${r.id}">Lihat informasi kamar</button></div>`}).join(''):'<div class="empty">Tidak ada kamar yang cocok. Coba longgarkan filter harga atau tipe.</div>'}
+
+function hero(){const a=D.rooms.filter(r=>!r.maint&&!occ(r)).length,m=D.rooms.length?Math.min(...D.rooms.map(r=>r.price)):0;
+return`<section class="hero"><h1>Cari kamar</h1><p>Pilih kamar, pesan, lalu bayar DP dari satu tempat.</p><span class="pill">${a} kamar kosong</span>${m?`<span class="pill">Mulai ${rp(m)} / bulan</span>`:''}</section>`}
+const V={
+rooms(){const types=[...new Set(D.rooms.map(r=>r.type))];
+let det='';if(S.sel){const r=room(S.sel),o=occ(r);det=`<div class="card" style="margin-bottom:1rem"><div class="top row" style="margin:0 0 .6rem;align-items:center"><span class="plate">${esc(r.name)}</span><div style="flex:1"><h2 style="margin:0">Kamar ${esc(r.type)}</h2><span class="price">${rp(r.price)}</span> <span class="mu">/ bulan · ${esc(r.size)}</span></div><button class="btn g s" data-act="close">Tutup</button></div>
+<p><b>Fasilitas:</b> ${esc(r.fac)||'-'}</p>${r.maint?'<p><span class="b wn">Kamar sedang diperbaiki dan belum bisa dipesan</span></p>':o?'<p><span class="b er">Kamar ini sedang terisi</span></p>':`<form class="row" data-form="book" style="margin:0">
+<label>Mulai sewa<input type="date" name="start" min="${new Date().toISOString().slice(0,10)}" required></label>
+<label>Lama sewa<select name="dur"><option value="1">1 bulan</option><option value="3">3 bulan</option><option value="6">6 bulan</option><option value="12">12 bulan</option></select></label>
+<button class="btn">Pesan kamar</button></form><div class="mu" id="sum">${rp(r.price)} total, DP ${rp(Math.ceil(r.price*.3))}</div>`}</div>`}
+return`${hero()}${det}<div class="row"><label>Cari<input data-f="q" value="${esc(S.q)}" placeholder="Nama, tipe, atau fasilitas"></label>
+<label>Tipe<select data-f="type"><option value="">Semua</option>${types.map(t=>`<option ${S.type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+<label>Harga maksimal<select data-f="max">${[['','Semua'],[1000000,'Rp 1.000.000'],[1500000,'Rp 1.500.000'],[2000000,'Rp 2.000.000']].map(([v,t])=>`<option value="${v}" ${String(S.max)===String(v)?'selected':''}>${t}</option>`).join('')}</select></label></div><div class="grid" id="grid">${gridHTML()}</div>`},
+login(){return`<div class="card narrow"><h1>Masuk ke akun Anda</h1><p class="mu">Pesan kamar dan pantau pembayaran.</p><form class="form" data-form="login">${field('Email','email','email','','required autocomplete=email')}${field('Kata sandi','pw','password','','required autocomplete=current-password')}<button class="btn">Login</button></form>
+<p class="hint">Belum punya akun? <a href="#" data-act="go" data-id="register" onclick="return false">Registrasi</a>.</p></div>`},
+register(){return`<div class="card narrow"><h1>Registrasi mahasiswa</h1><form class="form" data-form="register">${field('Nama lengkap','name','text','','required')}${field('NIM','nim','text','','required inputmode=numeric')}${field('Email','email','email','','required')}${field('Nomor HP','phone','tel','','required placeholder=08123456789')}${field('Kata sandi (min. 6 karakter)','pw','password','','required')}<button class="btn">Daftar</button></form></div>`},
+mybookings(){const l=D.bookings.filter(b=>b.userId===S.user.id).reverse();
+return`<h1>Status pemesanan</h1>${l.length?l.map(b=>{const r=room(b.roomId),st=bst(b),p=paid(b),t=total(b);return`<div class="card" style="margin-bottom:.8rem"><div class="row" style="margin:0;align-items:center"><span class="plate">${esc(r.name)}</span><div style="flex:1"><b>Kamar ${esc(r.type)}</b> ${badge(st)}<div class="mu">${fd(b.start)} – ${fd(addM(b.start,b.dur))} (${b.dur} bulan)</div><div class="mu">Terbayar ${rp(p)} dari ${rp(t)}</div></div>
+<div class="acts">${b.state==='aktif'&&p<t?`<button class="btn s" data-act="paynow" data-id="${b.id}">Bayar</button>`:''}${b.state==='aktif'&&p===0?`<button class="btn d s" data-act="cancel" data-id="${b.id}">Batalkan</button>`:''}</div></div></div>`}).join(''):'<div class="empty">Belum ada pemesanan. Mulai dari Cari Kamar.</div>'}`},
+pay(){const b=D.bookings.find(b=>b.id===S.pay),r=room(b.roomId),t=total(b),p=paid(b),dp=Math.ceil(t*.3);
+return`<div class="card narrow"><h1>Pembayaran kamar ${esc(r.name)}</h1><p class="mu">Total ${rp(t)} · terbayar ${rp(p)}</p><form class="form" data-form="pay"><b>Pilih jenis pembayaran</b>
+${p===0?`<label class="opt"><input type="radio" name="type" value="DP" checked><span><b>Pembayaran DP</b><br><span class="mu">${rp(dp)} (30%)</span></span></label>`:''}
+<label class="opt"><input type="radio" name="type" value="Pelunasan" ${p>0?'checked':''}><span><b>Pembayaran pelunasan</b><br><span class="mu">${rp(t-p)}</span></span></label>
+<label>Metode<select name="method"><option>Transfer bank</option><option>QRIS</option><option>Tunai ke pemilik</option></select></label>
+<button class="btn">Bayar sekarang</button><button type="button" class="btn g" data-act="go" data-id="mybookings">Kembali</button></form></div>`},
+history(){const l=D.payments.filter(p=>p.userId===S.user.id).reverse();return`<h1>Riwayat pembayaran</h1>${payTable(l,false)}`},
+phist(){return`<h1>Riwayat pembayaran</h1>${payTable([...D.payments].reverse(),true)}`},
+dash(){const act=D.bookings.filter(b=>b.state==='aktif'),inc=D.payments.reduce((a,p)=>a+p.amount,0),out=act.reduce((a,b)=>a+total(b)-paid(b),0),n=D.rooms.filter(occ).length;
+return`<h1>Laporan</h1><div class="stats"><div class="card stat"><span class="mu">Kamar terisi</span><b>${n} / ${D.rooms.length}</b></div><div class="card stat"><span class="mu">Okupansi</span><b>${D.rooms.length?Math.round(n/D.rooms.length*100):0}%</b></div><div class="card stat"><span class="mu">Pemasukan</span><b>${rp(inc)}</b></div><div class="card stat"><span class="mu">Belum dibayar</span><b>${rp(out)}</b></div></div>
+<h2>Rekap per kamar</h2><div class="tw"><table><tr><th>Kamar</th><th>Tarif</th><th>Status</th><th>Penghuni</th><th>Terbayar</th></tr>${D.rooms.map(r=>{const b=occ(r);return`<tr><td>${esc(r.name)}</td><td>${rp(r.price)}</td><td>${b?badge(bst(b)):r.maint?'<span class="b wn">Sedang diperbaiki</span>':'<span class="b ok">Kosong</span>'}</td><td>${b?esc(user(b.userId)?.name):'-'}</td><td>${b?rp(paid(b))+' / '+rp(total(b)):'-'}</td></tr>`}).join('')}</table></div>`},
+krooms(){let f='';if(S.edit){const r=S.edit==='new'?{}:room(S.edit);f=`<div class="card" style="margin-bottom:1rem"><h2>${S.edit==='new'?'Tambah kamar':'Ubah kamar '+esc(r.name)}</h2><form class="form" data-form="room"><div class="row" style="margin:0">${field('Nama / nomor','name','text',r.name||'','required')}${field('Tipe','type','text',r.type||'','required')}${field('Harga per bulan','price','number',r.price||'','required min=1')}${field('Ukuran','size','text',r.size||'')}</div>${field('Fasilitas','fac','text',r.fac||'')}<label>Kondisi kamar<select name="maint"><option value="0" ${r.maint?'':'selected'}>Siap disewa</option><option value="1" ${r.maint?'selected':''}>Sedang diperbaiki</option></select></label><div class="acts"><button class="btn">Simpan</button><button type="button" class="btn g" data-act="go" data-id="krooms">Batal</button></div></form></div>`}
+return`<div class="row" style="align-items:center"><h1 style="flex:1;margin:0">Kelola kamar</h1><button class="btn" data-act="edit" data-id="new">Tambah kamar</button></div>${f}<div class="tw"><table><tr><th>Kamar</th><th>Tipe</th><th>Harga</th><th>Status</th><th></th></tr>${D.rooms.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${rp(r.price)}</td><td>${rstat(r)}</td><td class="acts"><button class="btn g s" data-act="edit" data-id="${r.id}">Ubah</button><button class="btn d s" data-act="del" data-id="${r.id}">Hapus</button></td></tr>`).join('')}</table></div>`},
+tenants(){const l=D.bookings.slice().reverse();return`<h1>Data penghuni</h1>${l.length?`<div class="tw"><table><tr><th>Penghuni</th><th>NIM / HP</th><th>Kamar</th><th>Periode</th><th>Status</th><th></th></tr>${l.map(b=>{const u=user(b.userId)||{};return`<tr><td>${esc(u.name)}</td><td>${esc(u.nim)}<br><span class="mu">${esc(u.phone)}</span></td><td>${esc(room(b.roomId)?.name)}</td><td>${fd(b.start)}<br><span class="mu">s/d ${fd(addM(b.start,b.dur))}</span></td><td>${badge(bst(b))}</td><td>${b.state==='aktif'?`<button class="btn d s" data-act="end" data-id="${b.id}">Akhiri sewa</button>`:''}</td></tr>`}).join('')}</table></div>`:'<div class="empty">Belum ada penghuni atau pemesanan.</div>'}`}
+};
+function payTable(l,owner){if(!l.length)return'<div class="empty">Belum ada pembayaran.</div>';
+return`<div class="tw"><table><tr><th>Tanggal</th>${owner?'<th>Mahasiswa</th>':''}<th>Kamar</th><th>Jenis</th><th>Metode</th><th>Jumlah</th></tr>${l.map(p=>{const b=D.bookings.find(b=>b.id===p.bookingId);return`<tr><td>${fd(p.date)}</td>${owner?`<td>${esc(user(p.userId)?.name)}</td>`:''}<td>${esc(room(b.roomId)?.name)}</td><td>${p.type}</td><td>${esc(p.method)}</td><td>${rp(p.amount)}</td></tr>`}).join('')}</table></div>`}
+
+function render(){if(S.boot){$('#app').innerHTML='<main><div class="empty">Memuat data…</div></main>';return}const u=S.user;
+const nav=u?(u.role==='owner'?[['dash','Laporan'],['krooms','Kelola kamar'],['tenants','Data penghuni'],['phist','Riwayat pembayaran']]:[['rooms','Cari kamar'],['mybookings','Status pemesanan'],['history','Riwayat pembayaran']]):[['login','Login'],['register','Registrasi']];
+const guard=['rooms','mybookings','pay','history'].includes(S.view)&&!u||['dash','krooms','tenants','phist'].includes(S.view)&&(!u||u.role!=='owner');
+if(guard){S.view='login'}
+$('#app').innerHTML=`<header><div class="hw"><span class="brand">Kos Mahasiswa</span><nav>${nav.map(([v,t])=>`<button data-act="go" data-id="${v}" class="${S.view===v||(v==='mybookings'&&S.view==='pay')?'on':''}">${t}</button>`).join('')}</nav>${u?`<span class="who">${esc(u.name)}</span><nav><button data-act="logout">Keluar</button></nav>`:''}</div></header>
+<main>${S.msg?`<div class="msg ${S.msg.t}" role="status">${esc(S.msg.x)}</div>`:''}${V[S.view]()}</main>`}
+render();boot();
+</script></body></html>
